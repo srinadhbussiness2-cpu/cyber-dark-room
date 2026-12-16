@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   CyberDarkRoom — "darkroom" hacker theme
+   ========================================================================== */
+
+:root {
+  --void: #030507;
+  --panel: rgba(9, 15, 20, 0.9);
+  --panel-solid: #0a1117;
+  --neon: #00ff9c;
+  --neon-dim: #00e68f;
+  --blood: #ff2a4d;
+  --ice: #22e3ff;
+  --fg: #c2d4cc;
+  --fg-strong: #eafff5;
+  --reticle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%2300ff9c' stroke-width='1.5'%3E%3Ccircle cx='14' cy='14' r='6'/%3E%3Cpath d='M14 1v7M14 20v7M1 14h7M20 14h7'/%3E%3C/g%3E%3Ccircle cx='14' cy='14' r='1.5' fill='%23ff2a4d'/%3E%3C/svg%3E") 14 14, crosshair;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body {
+    @apply font-sans antialiased;
+    background: var(--void);
+    color: var(--fg);
+  }
+  @media (pointer: fine) { body { cursor: var(--reticle); } }
+  h1, h2, h3, h4 { @apply font-mono tracking-tight; color: var(--fg-strong); }
+  ::selection { background: var(--neon); color: #02140c; }
+  :focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+  option { background: var(--panel-solid); color: var(--fg); }
+  code { @apply font-mono text-brand; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .section { @apply py-16 sm:py-24; }
+  .eyebrow { @apply mb-3 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-brand; }
+  .eyebrow::before { content: "> "; color: var(--blood); }
+  .eyebrow::after { content: "_"; margin-left: 2px; animation: blink 1.05s steps(1) infinite; }
+
+  .card {
+    @apply relative rounded-none border border-line p-6 shadow-card transition duration-200;
+    background: var(--panel);
+  }
+  .card::before, .card::after {
+    content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
+    border-color: var(--neon); opacity: 0.55; transition: opacity .2s, width .2s, height .2s;
+  }
+  .card::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+  .card::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+  .card-hover:hover {
+    @apply -translate-y-1;
+    border-color: rgba(0, 255, 156, 0.55);
+    box-shadow: 0 0 0 1px rgba(0,255,156,.25), 0 0 28px rgba(0,255,156,.14), 0 18px 40px rgba(0,0,0,.6);
+  }
+  .card-hover:hover::before, .card-hover:hover::after { opacity: 1; width: 26px; height: 26px; }
+
+  .prose-page p { @apply mb-4 leading-7; color: var(--fg); }
+  .prose-page h2 { @apply mb-3 mt-10 text-2xl font-bold; }
+  .prose-page h3 { @apply mb-2 mt-6 text-lg font-semibold; }
+  .prose-page ul { @apply mb-4 list-disc space-y-1.5 pl-6; }
+  .prose-page a { @apply text-brand underline underline-offset-2; }
+
+  .grid-bg {
+    background-image:
+      radial-gradient(ellipse at 70% 30%, rgba(255,42,77,0.10), transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(0,255,156,0.08), transparent 60%),
+      linear-gradient(to right, rgba(0,255,156,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,255,156,0.06) 1px, transparent 1px);
+    background-size: auto, auto, 40px 40px, 40px 40px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Role remaps: these utilities flip meaning on a dark background.
+   (html prefix raises specificity above the generated utility.)
+   -------------------------------------------------------------------------- */
+html .text-navy, html .hover\:text-navy:hover { color: var(--fg-strong); }
+html .border-navy\/30 { border-color: rgba(0, 255, 156, 0.35); }
+html .hover\:border-navy:hover { border-color: var(--neon); }
+html .bg-white { background-color: var(--panel); }
+html .bg-mist { background-color: rgba(8, 16, 22, 0.82); }
+html .bg-navy { background-color: rgba(5, 9, 13, 0.92); }
+html .hover\:bg-mist:hover { background-color: rgba(0, 255, 156, 0.07); }
+html .text-red-700 { color: #ff5c78; }
+html input.bg-white, html select.bg-white, html textarea.bg-white { background: #060b0f; color: var(--fg-strong); }
+
+/* Primary action: dark terminal button with a neon edge; fills neon on hover. */
+html .bg-brand-dark {
+  background: linear-gradient(180deg, #0b3a29, #062519);
+  box-shadow: inset 0 0 0 1px var(--neon), 0 0 18px rgba(0, 255, 156, 0.18);
+  color: var(--fg-strong);
+}
+html .hover\:bg-brand-darker:hover,
+html a.bg-brand-dark:hover, html button.bg-brand-dark:hover:not(:disabled) {
+  background: var(--neon); color: #02140c; box-shadow: 0 0 28px rgba(0, 255, 156, 0.55);
+}
+/* Step counters */
+html .rounded-full.bg-navy { box-shadow: inset 0 0 0 1px var(--blood); color: var(--blood); font-family: theme("fontFamily.mono"); }
+html .rounded-full.bg-brand-dark { font-family: theme("fontFamily.mono"); }
+/* Tables */
+html thead.bg-navy { background: #0b1f18; }
+html thead.bg-navy th { color: var(--neon); font-family: theme("fontFamily.mono"); text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; }
+
+/* Layering above the background canvas */
+#main, footer { position: relative; z-index: 1; }
+
+/* --------------------------------------------------------------------------
+   Headline glitch: an RGB split that fires for a split second every few seconds
+   -------------------------------------------------------------------------- */
+h1 { animation: rgbsplit 6.5s infinite; text-shadow: 0 0 22px rgba(0, 255, 156, 0.22); }
+@keyframes rgbsplit {
+  0%, 90%, 95%, 100% { text-shadow: 0 0 22px rgba(0,255,156,.22); transform: none; clip-path: inset(0 0 0 0); }
+  91% { text-shadow: -3px 0 var(--blood), 3px 0 var(--ice); transform: translateX(2px); clip-path: inset(0 0 0 0); }
+  92% { text-shadow: 4px 0 var(--blood), -4px 0 var(--ice); transform: translateX(-3px) skewX(-8deg); clip-path: inset(0 0 0 0); }
+  93% { text-shadow: -1px 0 var(--blood), 1px 0 var(--ice); transform: translateX(1px); clip-path: inset(10% 0 45% 0); }
+  94% { text-shadow: 2px 0 var(--blood), -2px 0 var(--ice); transform: none; clip-path: inset(55% 0 5% 0); }
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* --------------------------------------------------------------------------
+   CRT overlay: scanlines, film grain, vignette (non-interactive)
+   -------------------------------------------------------------------------- */
+.crt { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+.crt::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,0.22) 3px);
+  mix-blend-mode: multiply;
+}
+.crt::after {
+  content: ""; position: absolute; inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+  opacity: 0.05; animation: grain 0.6s steps(4) infinite;
+}
+.crt-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 59; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.7) 100%); }
+.crt-sweep {
+  position: fixed; left: 0; right: 0; height: 120px; top: -120px; pointer-events: none; z-index: 61;
+  background: linear-gradient(to bottom, transparent, rgba(0,255,156,0.045), transparent);
+  animation: sweep 7s linear infinite;
+}
+@keyframes grain { 0% { transform: translate(0,0); } 25% { transform: translate(-6%,4%); } 50% { transform: translate(5%,-7%); } 75% { transform: translate(-3%,8%); } }
+@keyframes sweep { to { top: 100%; } }
+
+/* Random "interference" event (triggered by components/fx/Interference.tsx) */
+html.fx-glitch #main { animation: jolt 0.22s steps(3) 1; }
+html.fx-glitch .crt-vignette { background: radial-gradient(ellipse at center, rgba(255,42,77,0.07) 40%, rgba(40,0,6,0.75) 100%); }
+@keyframes jolt {
+  0% { transform: translate(0,0); filter: none; }
+  33% { transform: translate(-4px,1px) skewX(2deg); filter: hue-rotate(-40deg) saturate(1.6); }
+  66% { transform: translate(3px,-2px); filter: contrast(1.4); }
+  100% { transform: none; filter: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Warning ticker
+   -------------------------------------------------------------------------- */
+.ticker { overflow: hidden; white-space: nowrap; }
+.ticker > div { display: inline-block; animation: ticker 38s linear infinite; padding-left: 100%; }
+@keyframes ticker { to { transform: translateX(-100%); } }
+
+/* --------------------------------------------------------------------------
+   Boot screen
+   -------------------------------------------------------------------------- */
+#boot { position: fixed; inset: 0; z-index: 100; background: #020304; display: flex; align-items: center; justify-content: center; }
+html[data-booted] #boot { display: none; }
+#boot.boot-out { animation: bootout 0.7s ease-in forwards; }
+@keyframes bootout {
+  0% { opacity: 1; transform: scale(1); filter: none; }
+  30% { transform: scaleY(0.02) scaleX(1.05); filter: brightness(3); }
+  100% { opacity: 0; transform: scaleY(0) scaleX(0); }
+}
+.boot-skull { animation: throb 2.4s ease-in-out infinite; }
+@keyframes throb { 0%, 100% { opacity: 1; transform: scale(1); } 46% { opacity: 1; } 48% { opacity: .35; } 50% { opacity: 1; transform: scale(1.04); filter: brightness(1.4); } 53% { opacity: .6; } 55% { opacity: 1; } }
+
+/* Scrollbar */
+* { scrollbar-color: #134232 #030507; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #030507; }
+::-webkit-scrollbar-thumb { background: #134232; border: 2px solid #030507; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .crt-sweep, .crt::after { display: none; }
+}
+
+/* Sharp, terminal-like corners everywhere */
+html .rounded-md, html .rounded-lg, html .rounded-xl, html .rounded-2xl { border-radius: 2px; }
+/* Nav: compact uppercase terminal labels */
+header nav a, header nav button { letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.72rem; white-space: nowrap; }
+header nav[aria-label="Main"] { margin-left: 1.5rem; }
+
+/* ==========================================================================
+   Cinematic homepage
+   ========================================================================== */
+:root {
+  --reticle-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23ff2a4d' stroke-width='1.6'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 0v9M16 23v9M0 16h9M23 16h9'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ff2a4d'/%3E%3C/svg%3E") 16 16, pointer;
+}
+@media (pointer: fine) { a, button, summary, select, label { cursor: var(--reticle-hot); } }
+
+.darkroom { --lx: 68%; --ly: 45%; --lr: 320px; }
+@media (max-width: 767px) { .darkroom { --lr: 230px; } }
+.flashlight {
+  background: radial-gradient(circle var(--lr) at var(--lx) var(--ly),
+    rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 30%, rgba(0,0,0,0.86) 68%, rgba(0,0,0,0.97) 100%);
+  animation: bulb 11s infinite;
+}
+/* a failing bulb: now and then the whole room flashes into view */
+@keyframes bulb {
+  0%, 84%, 100% { opacity: 1; }
+  85% { opacity: 0.35; } 86% { opacity: 1; } 87.5% { opacity: 0.55; } 88.5% { opacity: 1; }
+}
+.scroll-line { transform-origin: top; animation: drip 1.8s ease-in-out infinite; }
+@keyframes drip { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+.door:hover .door-word { animation: rgbsplit 1.4s infinite; }
+.weapon:hover { border-color: rgba(0,255,156,.6); box-shadow: 0 0 0 1px rgba(0,255,156,.2), 0 0 40px rgba(0,255,156,.15); }
+.weapon-scan { background: linear-gradient(to bottom, transparent, rgba(0,255,156,0.18), transparent); animation: scan 1.6s linear infinite; }
+@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(300%); } }
+.level:hover { box-shadow: -3px 0 0 rgba(255,42,77,.6), 3px 0 0 rgba(34,227,255,.5), 0 20px 50px rgba(255,42,77,.18); }
+.level:hover .press-start { animation: blink 0.6s steps(1) infinite; }
+.node { box-shadow: 0 0 16px rgba(0,255,156,.25); }
+
+.idle-scare {
+  background: radial-gradient(circle at center, rgba(40,0,6,0.55), rgba(0,0,0,0.92) 75%);
+  animation: scarein 0.5s steps(4) both, flick 3s steps(1) infinite;
+}
+@keyframes scarein { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+@keyframes flick { 0%, 40%, 44%, 100% { filter: none; } 42% { filter: brightness(2) hue-rotate(-30deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .flashlight { animation: none; background: rgba(0,0,0,0.55); }
+}
+
+html header.sticky.bg-white { background-color: rgba(3, 5, 7, 0.97); }
+/* fade the skull still's square edges into the dark */
+img[src="/media/skull.jpg"] { -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
