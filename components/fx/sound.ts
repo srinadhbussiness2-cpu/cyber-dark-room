@@ -1,5 +1,7 @@
 "use client";
 
+import { media } from "@/lib/media";
+
 /**
  * Sound engine (Web Audio API).
  * - Samples: the recorded laughs and effects in /public/audio, loaded once sound is turned on.
@@ -16,14 +18,14 @@ export type Synth =
 export type Sfx = Sample | Synth;
 
 const SAMPLE_FILES: Record<Sample, string> = {
-  laugh1: "/audio/laugh-1.mp3",
-  laugh2: "/audio/laugh-2.mp3",
-  laugh3: "/audio/laugh-3.mp3",
-  impact: "/audio/sfx-impact.mp3",
-  whoosh: "/audio/sfx-whoosh.mp3",
-  alarm: "/audio/sfx-alarm.mp3",
-  granted: "/audio/sfx-granted.mp3",
-  whisper: "/audio/sfx-whisper.mp3",
+  laugh1: media("/audio/laugh-1.mp3"),
+  laugh2: media("/audio/laugh-2.mp3"),
+  laugh3: media("/audio/laugh-3.mp3"),
+  impact: media("/audio/sfx-impact.mp3"),
+  whoosh: media("/audio/sfx-whoosh.mp3"),
+  alarm: media("/audio/sfx-alarm.mp3"),
+  granted: media("/audio/sfx-granted.mp3"),
+  whisper: media("/audio/sfx-whisper.mp3"),
 };
 const SAMPLE_GAIN: Partial<Record<Sample, number>> = { whoosh: 0.55, impact: 0.8, alarm: 0.55, whisper: 1.1 };
 

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { play, ready, setEnabled } from "@/components/fx/sound";
+import { media } from "@/lib/media";
 
 /** Moments in intro.mp4 (seconds), from the media pack notes. */
 const EYES_AT = 1.85;
@@ -111,7 +112,7 @@ export function BootScreen() {
       {/* the film is always mounted so it can buffer while the gate is shown */}
       <video
         ref={filmRef}
-        src="/media/intro.mp4"
+        src={media("/media/intro.mp4")}
         muted
         playsInline
         preload="none"
@@ -122,7 +123,7 @@ export function BootScreen() {
       {phase === "gate" && (
         <div className="relative z-10 mx-5 max-w-xl text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/media/skull.jpg" alt="" width={180} height={180} className="boot-skull mx-auto h-36 w-36 mix-blend-screen sm:h-44 sm:w-44" />
+          <img src={media("/media/skull.jpg")} alt="" width={180} height={180} className="skull-img boot-skull mx-auto h-36 w-36 mix-blend-screen sm:h-44 sm:w-44" />
           <p className="mt-6 text-[11px] uppercase tracking-[0.5em] text-blood">Restricted zone</p>
           <p className="mt-3 text-3xl font-extrabold uppercase text-navy sm:text-5xl">Enter the<br /><span className="text-brand">dark room</span></p>
           <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">

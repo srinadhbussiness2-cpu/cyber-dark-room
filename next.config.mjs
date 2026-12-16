@@ -4,13 +4,18 @@ const staticExport = process.env.STATIC_EXPORT === "1";
 // Optional privacy-friendly analytics (see .env.example)
 const analytics = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ? " https://plausible.io" : "";
 
+// Media served from another host (NEXT_PUBLIC_MEDIA_BASE) must be allowed explicitly.
+let mediaOrigin = "";
+try { if (process.env.NEXT_PUBLIC_MEDIA_BASE) mediaOrigin = " " + new URL(process.env.NEXT_PUBLIC_MEDIA_BASE).origin; } catch { /* ignore bad value */ }
+
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${analytics}`, // Next.js inline bootstrap scripts; tighten with nonces if you add middleware
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob:${mediaOrigin}`,
+  `media-src 'self' blob:${mediaOrigin}`,
   "font-src 'self' data:",
-  `connect-src 'self'${analytics}`,
+  `connect-src 'self'${analytics}${mediaOrigin}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

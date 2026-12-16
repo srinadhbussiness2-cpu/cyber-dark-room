@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ScrambleText } from "@/components/fx/ScrambleText";
+import { media } from "@/lib/media";
 
 /**
  * Scene 1: the dark room. The hacker video is almost invisible; the visitor's
@@ -61,8 +62,8 @@ export function DarkroomHero() {
       <video
         key={mobile ? "m" : "d"}
         className="absolute inset-0 -z-20 h-full w-full object-cover [filter:brightness(1.9)_contrast(1.15)_saturate(1.2)]"
-        src={mobile ? "/media/hero-mobile.mp4" : "/media/hero.mp4"}
-        poster={mobile ? "/media/hero-mobile.jpg" : "/media/hero.jpg"}
+        src={media(mobile ? "/media/hero-mobile.mp4" : "/media/hero.mp4")}
+        poster={media(mobile ? "/media/hero-mobile.jpg" : "/media/hero.jpg")}
         autoPlay
         muted
         loop

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { media } from "@/lib/media";
 
 /**
  * Silent looping video that only downloads and plays while it is on screen.
@@ -30,8 +31,8 @@ export function LoopVideo({ name, className = "", eager = false }: { name: strin
     <video
       ref={ref}
       className={className}
-      src={`/media/${name}.mp4`}
-      poster={`/media/${name}.jpg`}
+      src={media(`/media/${name}.mp4`)}
+      poster={media(`/media/${name}.jpg`)}
       muted
       loop
       playsInline

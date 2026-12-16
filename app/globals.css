@@ -237,4 +237,4 @@ header nav[aria-label="Main"] { margin-left: 1.5rem; }
 
 html header.sticky.bg-white { background-color: rgba(3, 5, 7, 0.97); }
 /* fade the skull still's square edges into the dark */
-img[src="/media/skull.jpg"] { -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
+.skull-img { -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%); }

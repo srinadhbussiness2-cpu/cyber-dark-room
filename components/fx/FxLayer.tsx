@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Volume2, VolumeX } from "lucide-react";
+import { media } from "@/lib/media";
 import { initFromPref, isEnabled, pauseAmbient, play, setEnabled, subscribe, unlock, type Sfx } from "@/components/fx/sound";
 
 const GLYPHS = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789ABCDEF<>/{}[]#$%&*";
@@ -225,7 +226,7 @@ export function FxLayer() {
       <div className="crt-sweep" aria-hidden="true" />
       <video
         ref={glitchRef}
-        src="/media/glitch.mp4"
+        src={media("/media/glitch.mp4")}
         muted
         playsInline
         preload="auto"
@@ -236,7 +237,7 @@ export function FxLayer() {
       {scare && (
         <div className="idle-scare pointer-events-none fixed inset-0 z-[68] flex flex-col items-center justify-center" role="status" aria-live="polite">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/media/skull.jpg" alt="" className="h-48 w-48 mix-blend-screen sm:h-64 sm:w-64" />
+          <img src={media("/media/skull.jpg")} alt="" className="skull-img h-48 w-48 mix-blend-screen sm:h-64 sm:w-64" />
           <p className="mt-4 font-mono text-2xl font-extrabold uppercase tracking-[0.3em] text-blood sm:text-4xl">Still here?</p>
           <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.4em] text-muted">We see you.</p>
         </div>
