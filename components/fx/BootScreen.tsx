@@ -125,9 +125,9 @@ export function BootScreen() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={media("/media/skull.jpg")} alt="" width={180} height={180} className="skull-img boot-skull mx-auto h-36 w-36 mix-blend-screen sm:h-44 sm:w-44" />
           <p className="mt-6 text-[11px] uppercase tracking-[0.5em] text-blood">Restricted zone</p>
-          <p className="mt-3 text-3xl font-extrabold uppercase text-navy sm:text-5xl">Enter the<br /><span className="text-brand">dark room</span></p>
+          <p className="mt-3 text-3xl font-extrabold uppercase text-navy sm:text-5xl">Enter the<br /><span className="text-blood [text-shadow:0_0_28px_rgba(255,42,77,0.55)]">dark room</span></p>
           <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <button ref={enterRef} type="button" onClick={() => enter(true)} className="bg-brand-dark px-7 py-4 text-sm font-bold uppercase tracking-[0.25em]">
+            <button ref={enterRef} type="button" onClick={() => enter(true)} className="border border-blood bg-blood/15 focus-visible:outline-blood px-7 py-4 text-sm font-bold uppercase tracking-[0.25em] text-white shadow-[inset_0_0_0_1px_#ff2a4d,0_0_26px_rgba(255,42,77,0.45)] transition hover:bg-blood hover:shadow-[0_0_36px_rgba(255,42,77,0.75)]">
               [ Enter with sound ]
             </button>
             <button type="button" onClick={() => enter(false)} className="border border-line px-6 py-4 text-xs uppercase tracking-[0.2em] text-muted hover:border-brand hover:text-brand">
