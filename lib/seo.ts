@@ -20,6 +20,9 @@ export const organizationJsonLd = {
   url: siteConfig.url,
   slogan: siteConfig.tagline,
   description: "A cybersecurity services and professional training company.",
+  email: siteConfig.contact.businessEmail ?? undefined,
+  telephone: siteConfig.contact.phones[0]?.tel,
+  sameAs: [siteConfig.social.linkedin, siteConfig.social.instagram, siteConfig.social.youtube].filter(Boolean),
 };
 
 export const breadcrumbJsonLd = (items: { name: string; path: string }[]) => ({

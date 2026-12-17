@@ -15,18 +15,25 @@ export const siteConfig = {
   legalName: null as string | null,
 
   contact: {
-    businessEmail: null as string | null, // e.g. "business@yourdomain.com"
-    trainingEmail: null as string | null, // e.g. "training@yourdomain.com"
+    businessEmail: "cyberdarkroom.in@gmail.com" as string | null,
+    trainingEmail: "darkpsycho546@gmail.com" as string | null,
     privacyEmail: null as string | null,
-    phone: null as string | null,
-    whatsapp: null as string | null, // full https://wa.me/... link
+    /** Shown as written; `tel` is the dialable form (India, +91). */
+    phones: [
+      { display: "+91 73311 76488", tel: "+917331176488" },
+      { display: "+91 93471 72201", tel: "+919347172201" },
+    ] as { display: string; tel: string }[],
+    whatsapp: [
+      { display: "+91 73311 76488", href: "https://wa.me/917331176488" },
+      { display: "+91 93471 72201", href: "https://wa.me/919347172201" },
+    ] as { display: string; href: string }[],
     address: null as string | null,
     hours: null as string | null,
   },
 
   social: {
-    linkedin: null as string | null,
-    instagram: null as string | null,
+    linkedin: "https://www.linkedin.com/in/cyber-room-5189ba456/" as string | null,
+    instagram: "https://www.instagram.com/cyberdarkroom" as string | null,
     youtube: null as string | null,
   },
 

@@ -36,7 +36,8 @@ export function Footer() {
           <ul className="mt-5 space-y-2 text-sm text-white/75">
             {isSet(c.businessEmail) && <li>Business: <a className="underline" href={`mailto:${c.businessEmail}`}>{c.businessEmail}</a></li>}
             {isSet(c.trainingEmail) && <li>Training: <a className="underline" href={`mailto:${c.trainingEmail}`}>{c.trainingEmail}</a></li>}
-            {isSet(c.phone) && <li><a className="underline" href={`tel:${c.phone}`}>{c.phone}</a></li>}
+            {c.phones.map((p) => <li key={p.tel}>Call: <a className="whitespace-nowrap underline" href={`tel:${p.tel}`}>{p.display}</a></li>)}
+            {c.whatsapp.map((w) => <li key={w.href}>WhatsApp: <a className="whitespace-nowrap underline" href={w.href} rel="noopener noreferrer" target="_blank">{w.display}</a></li>)}
             {isSet(c.address) && <li>{c.address}</li>}
             {socials.map(([l, u]) => <li key={l}><a className="underline" href={u} rel="noopener noreferrer" target="_blank">{l}</a></li>)}
           </ul>
